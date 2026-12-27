@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="DisplayCopyGuard.vcxproj" Id="3eec78d2-2d4b-4b0e-afef-2a459bd1db97" />
+</Solution>
