@@ -18,8 +18,9 @@
 
 ## 系统要求
 
-- Windows 10 1607 或更高版本（Windows 11 推荐）
-- 无需 .NET 运行时，单个 exe 即可运行
+- Windows 10 1703（Creators Update）或更高版本，Windows 11 推荐
+- Microsoft Visual C++ 2015-2026 运行库（x64），绝大多数系统上已经装好
+- 无需 .NET 运行时
 
 ## 使用
 
