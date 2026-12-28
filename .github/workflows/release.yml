@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        run: msbuild DisplayCopyGuard.vcxproj /m /nologo /v:minimal /p:Configuration=Release /p:Platform=x64
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $name = "DisplayCopyGuard-${{ github.ref_name }}-win-x64"
+          New-Item -ItemType Directory -Path "dist/$name" | Out-Null
+          Copy-Item "x64/Release/DisplayCopyGuard.exe" "dist/$name/"
+          Copy-Item "README.md", "LICENSE" "dist/$name/"
+          Compress-Archive -Path "dist/$name" -DestinationPath "dist/$name.zip"
+
+      - name: Create release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zip = "dist/DisplayCopyGuard-$tag-win-x64.zip"
+          $extra = @()
+          if ($tag -match '-') { $extra += '--prerelease' }
+          gh release create $tag $zip --title $tag --generate-notes @extra
